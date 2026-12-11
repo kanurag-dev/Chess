@@ -19,7 +19,7 @@ export async function loginUser(email,password){
         body:JSON.stringify({email,password})
     });
     const data=await res.json();
-    if(!res.ok) throw new Error(data.message || 'login Failed ');
+    if(!res.ok) throw new Error(data.message || 'Login Failed ');
     return data;
 }
 
@@ -29,6 +29,6 @@ export async function getMe(token){
         method:'GET',
         headers:{Authorization: `Bearer ${token}`}});
     const data=await res.json();
-    if(!res.ok) throw new Error(data.message || 'Register Failed ');
+    if(!res.ok) throw new Error(data.message || 'Failed to fetch profile');
     return data;
 }
