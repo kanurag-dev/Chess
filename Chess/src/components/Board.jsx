@@ -18,13 +18,15 @@ function Board() {
   const [selectedSquare,setSelectedSquare]=useState(null);
   const [pendingPromotion, setPendingPromotion] = useState(null);
   const [resetCount, setResetCount] = useState(0);
+  const [flip,setFlip]=useState(false)
   useEffect(()=>{
   fetch("http://localhost:5000").then((res)=>res.text()).then((data)=>console.log(data))
 },[])
   
   const squares = [];
   const turn = game.turn();
-  const isFlipped = turn === 'b';
+  
+  const isFlipped = turn === 'b'&&flip;
   const gameOver=game.isGameOver();
   const inCheck=game.inCheck();
 
@@ -200,6 +202,7 @@ for(let i = 0; i < history.length; i++){
   <div className="reset-undo">
     <button onClick={()=>{game.reset(); setResetCount(c=>c+1)}}>Reset</button>
     <button onClick={()=>{game.undo();setResetCount(c=>c+1)}}>Undo</button>
+    <button onClick={()=>setFlip(f=>!f)}>{flip ? "Disable Auto-Flip" : "Enable Auto-Flip"}</button>
   </div>
   </>;
 }
@@ -214,3 +217,21 @@ function getPieceSymbol(piece) {
 }
 
 export default Board;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
